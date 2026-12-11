@@ -29,7 +29,9 @@ body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line
 .top .claim{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-l)}
 .who{text-align:center;padding:18px 24px 6px}
 h1{margin:0;font-size:1.6rem;font-weight:700;color:var(--blue);line-height:1.2}
-.role{margin:4px 0 0;color:var(--mid);font-size:.92rem}
+.firm{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.role{margin:6px 0 0;color:var(--ink);font-size:1rem;font-weight:600}
+.owner{margin:2px 0 0;color:var(--mid);font-size:.88rem}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0;list-style:none}
 .badges li{font-size:.74rem;font-weight:600;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
 .save{display:flex;gap:10px;padding:18px 24px 6px}
@@ -59,7 +61,7 @@ dialog::backdrop{background:rgba(2,70,101,.55)}
 dialog .qr{background:#fff;padding:6px}
 dialog .qr svg{width:100%;height:auto;display:block}
 dialog p{margin:10px 0 16px;color:var(--mid);font-size:.88rem}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:var(--blue);color:#fff;padding:10px 16px;border-radius:var(--r);font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
 </head>
@@ -70,16 +72,17 @@ dialog p{margin:10px 0 16px;color:var(--mid);font-size:.88rem}
   <img class="foto" src="foto.jpg" alt="Christian Kaufmann" width="156" height="156">
 
   <section class="who">
+    <p class="firm">Ingenieurbüro Kaufmann</p>
     <h1>Christian Kaufmann</h1>
-    <p class="role">Ing. (B.Eng.) Gebäudesystemtechnik<br>Inhaber Ingenieurbüro Kaufmann</p>
+    <p class="role">Ing. (B.Eng.) Gebäudesystemtechnik</p>
+    <p class="owner">Inhaber</p>
     <ul class="badges">
       <li>Energieeffizienz-Experte KfW/BAFA</li>
-      <li>Gebäudeenergieberater (HWK)</li>
     </ul>
   </section>
 
   <div class="save">
-    <a class="btn primary" href="christian-kaufmann.vcf" download="Christian-Kaufmann.vcf">
+    <a class="btn primary" id="save" href="christian-kaufmann.vcf">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
       Kontakt speichern</a>
     <button class="btn" id="share" type="button" aria-label="Teilen">
@@ -125,10 +128,11 @@ dialog p{margin:10px 0 16px;color:var(--mid);font-size:.88rem}
 (function(){
   var url = 'https://kontakt.ing-kaufmann.de/';
   var dlg = document.getElementById('qrdlg');
-  function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+  function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},4500)}
   document.getElementById('showqr').onclick=function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); };
   document.getElementById('closeqr').onclick=function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  if(/Android/i.test(navigator.userAgent)){document.getElementById('save').addEventListener('click',function(){setTimeout(function(){toast('Heruntergeladene Datei antippen – der Kontakt wird übernommen')},600)});}
   document.getElementById('share').onclick=function(){
     var d={title:'Christian Kaufmann · Ingenieurbüro Kaufmann',text:'Kontakt Ingenieurbüro Kaufmann – TGA-Planung · Energieberatung',url:url};
     if(navigator.share){ navigator.share(d).catch(function(){}); return; }
